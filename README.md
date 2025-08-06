@@ -53,3 +53,10 @@ retrieval_recall: 0.8226
 
 ### Training
 As i mentioned, DSPy allows automated prompt optimization. I did not prepare a separate training data so you can just use the evaluation data to train on. In practice training and evaluation data should be separated as it is the norm in Machine Learning. It is highly advisable to use a much larger and better LLM to optimize the prompts. You can set up the `TEACHER_LM_URL` and `TEACHER_LM_MODEL_NAME` in the .env file to point to an openai API compatible endpoint (or even the openai api yourself). After you are finished training, set the `TRAINED_PROGRAM` variable in .env to point to the saved path then re-run evaluation
+
+to train, first set the `TRAINED_PROGRAM` env variable in the .env to point to a file, then run
+```
+uv run train.py
+```
+
+depending on your setup it might take a short time or a long time. Consider using a 3rd party API if you really want to do  training.
