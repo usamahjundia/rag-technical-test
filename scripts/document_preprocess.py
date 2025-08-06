@@ -175,9 +175,8 @@ if __name__ == "__main__":
 
     from qdrant_client import QdrantClient
     from qdrant_client.models import Distance, PointStruct, VectorParams
-    sys.path.append("../")
+    sys.path.append("./")
     from rag_demo import vector, envs
-
     docpath = "docs/rules_doc.pdf"
     embedding_model_endpoint = envs.EMBEDDING_URL
     qdrantdb_url = envs.QDRANT_DB_URL
