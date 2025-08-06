@@ -40,10 +40,13 @@ class RAG(dspy.Module):
         self._casualchat = dspy.Predict(CasualChat)
         self._search = search
 
-    def forward(self, user_query: str):
-        is_search_required = self._search_required(question=user_query).need_search
+    def forward(self, question: str):
+        is_search_required = self._search_required(question=question).need_search
         if not is_search_required:
-            return self._casualchat(user_chat=user_query)
-        query = self._generate_query(question=user_query).query
+            casual_chat_answer = self._casualchat(user_chat=question)
+            return dspy.Prediction(answer=casual_chat_answer.answer, context=[])
+        query = self._generate_query(question=question).query
         context = self._search.search(query)
-        return self._generate(question=user_query, context=context)
+        answer = self._generate(question=question, context=context)
+        return dspy.Prediction(answer=answer.answer, context=context)
+            

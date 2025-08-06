@@ -2,6 +2,7 @@ import numpy as np
 import requests
 from abc import ABC, abstractmethod
 from qdrant_client import QdrantClient
+from rag_demo import envs
 
 
 class VectorDB(ABC):
@@ -49,7 +50,7 @@ def call_embedding_api(
         headers={"Content-Type": "application/json", "Authorization": "Bearer no-key"},
         json={
             "input": inputs,
-            "model": "Qwen3-Embedding-0.6B-Q8_0",
+            "model": envs.EMBEDDING_MODEL_NAME,
             "encoding_format": "float",
         },
     )

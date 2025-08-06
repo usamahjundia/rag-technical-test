@@ -3517,6 +3517,7 @@ dependencies = [
     { name = "pdfminer" },
     { name = "pymupdf4llm" },
     { name = "qdrant-client" },
+    { name = "tqdm" },
     { name = "unstructured", extra = ["pdf"] },
 ]
 
@@ -3527,6 +3528,7 @@ requires-dist = [
     { name = "pdfminer", specifier = ">=20191125" },
     { name = "pymupdf4llm", specifier = ">=0.0.27" },
     { name = "qdrant-client", specifier = ">=1.15.1" },
+    { name = "tqdm", specifier = ">=4.67.1" },
     { name = "unstructured", extras = ["pdf"], specifier = ">=0.18.11" },
 ]
 

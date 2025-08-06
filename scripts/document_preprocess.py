@@ -175,17 +175,17 @@ if __name__ == "__main__":
 
     from qdrant_client import QdrantClient
     from qdrant_client.models import Distance, PointStruct, VectorParams
-    sys.path.append("E:/Work/Apply/LIPPO/technical_test/simple-rag-technical-test/")
-    from rag_demo import vector
+    sys.path.append("../")
+    from rag_demo import vector, envs
 
     docpath = "docs/rules_doc.pdf"
-    embedding_model_endpoint = "http://127.0.0.1:8081/v1/embeddings"
-    qdrantdb_url = "http://localhost:6333"
+    embedding_model_endpoint = envs.EMBEDDING_URL
+    qdrantdb_url = envs.QDRANT_DB_URL
 
     qdrantclient = QdrantClient(url=qdrantdb_url)
-    if not qdrantclient.collection_exists("rule_rag"):
+    if not qdrantclient.collection_exists(envs.QDRANT_DB_COLLECTION_NAME):
         qdrantclient.create_collection(
-            collection_name="rule_rag",
+            collection_name=envs.QDRANT_DB_COLLECTION_NAME,
             vectors_config=VectorParams(size=1024, distance=Distance.COSINE),
         )
 
@@ -200,7 +200,7 @@ if __name__ == "__main__":
         for chunk, embedding in zip(chunks, vector_embeddings)
     ]
     qdrantclient.upsert(
-        "rule_rag",
+        envs.QDRANT_DB_COLLECTION_NAME,
         wait=True,
         points=points
     )

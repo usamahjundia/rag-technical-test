@@ -10,5 +10,6 @@ dependencies = [
     "pdfminer>=20191125",
     "pymupdf4llm>=0.0.27",
     "qdrant-client>=1.15.1",
+    "tqdm>=4.67.1",
     "unstructured[pdf]>=0.18.11",
 ]

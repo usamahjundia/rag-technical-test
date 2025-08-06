@@ -84,7 +84,7 @@ def calculate_answer_relevance(example, pred, trace=None) -> float:
 
 
 def calculate_answer_similarity(example, pred, trace=None) -> float:
-    similarity_score = dspy.ChainOfThought(AnswerRelevance)(
+    similarity_score = dspy.ChainOfThought(AnswerSimilarity)(
         question=example.question, answer1=example.answer, answer2=pred.answer
     ).score
     return similarity_score / 5
@@ -100,7 +100,7 @@ def calculate_retrieval_relevance(example, pred, trace=None) -> float:
 
 
 def calculate_retrieval_recall(example, pred, trace=None) -> float:
-    information_list = dspy.ChainOfThought(RetrievalRelevance)(
+    information_list = dspy.ChainOfThought(RetrievalRecall)(
         expected_answer=example.answer, context=pred.context
     ).informations
     n_infos = len(information_list)
@@ -108,12 +108,20 @@ def calculate_retrieval_recall(example, pred, trace=None) -> float:
     return total_relevant / (n_infos + 1e-6)
 
 
-def calculate_metrics(example, pred, trace=None) -> float:
+def calculate_metrics(example, pred, trace=None, verbose_mode=False) -> float | dict:
     faithfulness = calculate_faithfulness(example, pred)
     answer_relevance = calculate_answer_relevance(example, pred)
     answer_similarity = calculate_answer_similarity(example, pred)
     retrieval_relevance = calculate_retrieval_relevance(example, pred)
     retrieval_recall = calculate_retrieval_recall(example, pred)
+    if verbose_mode:
+        return {
+            "faithfulness": faithfulness,
+            "answer_relevance": answer_relevance,
+            "answer_similarity": answer_similarity,
+            "retrieval_relevance": retrieval_relevance,
+            "retrieval_recall": retrieval_recall,
+        }
     total = (
         faithfulness
         + answer_relevance
